@@ -199,7 +199,7 @@ int main(void) {
         p = line + strlen(line);
         while (p > line && (p[-1] == '\n' || p[-1] == '\r')) *--p = 0;
         if (!strcmp(line, "uci")) {
-            printf("id name Compact256\nid author Compact256 developers\n");
+            printf("id name Compact256\nid author dndv\n");
             printf("option name Hash type spin default 16 min 1 max 1024\n");
             printf("option name OwnBook type check default true\n");
             printf("option name UCI_Chess960 type check default false\n");
