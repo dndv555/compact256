@@ -1,5 +1,9 @@
 # Compact256
 
+<p align="center">
+  <img src="icon.png" width="180" height="180" alt="Compact256 icon">
+</p>
+
 ![Language](https://img.shields.io/badge/Language-C99-orange)
 ![License](https://img.shields.io/badge/License-GPLv3-red)
 
