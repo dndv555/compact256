@@ -1,0 +1,11 @@
+* text=auto
+
+*.c      text
+*.h      text
+*.md     text
+*.py     text
+*.sh     text eol=lf
+Makefile text eol=lf
+*.ps1    text
+*.yml    text
+*.pgn    text

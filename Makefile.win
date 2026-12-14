@@ -1,0 +1,53 @@
+# Compact256 - UCI chess engine
+#
+# Makefile for Windows with MinGW-w64 (MSYS2, w64devkit, TDM-GCC, MinGW.org).
+# Run it with mingw32-make (or make from an MSYS2 shell):
+#
+#     mingw32-make -f Makefile.win            portable optimised build (-O2)
+#     mingw32-make -f Makefile.win native     build tuned for this CPU
+#     mingw32-make -f Makefile.win debug      build with symbols
+#     mingw32-make -f Makefile.win test       build and run the test suite
+#     mingw32-make -f Makefile.win clean      remove objects and the binary
+#
+# If mingw32-make is not on PATH, use the "make" target of your toolchain
+# (for example "C:\msys64\mingw64\bin\mingw32-make.exe -f Makefile.win").
+
+CC       = gcc
+OPT      ?= -O2
+CFLAGS   ?= -Wall -Wextra
+CPPFLAGS ?=
+LDFLAGS  ?= -s
+LDLIBS   ?=
+
+CSTD = -std=c99
+BIN  = compact256.exe
+
+SRC = board.c movegen.c eval.c book.c tt.c search.c uci.c util.c
+OBJ = $(SRC:.c=.o)
+HDR = defs.h book_data.h corr_data.h
+
+.PHONY: all native debug test clean
+
+all: $(BIN)
+
+$(BIN): $(OBJ)
+	$(CC) $(CSTD) $(OPT) $(LDFLAGS) -o $@ $(OBJ) $(LDLIBS)
+
+$(OBJ): %.o: %.c $(HDR)
+	$(CC) $(CSTD) $(OPT) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+
+# Optimised for the machine that runs the build.  The binary will not start
+# on older CPUs that lack the instructions picked by -march=native.
+native:
+	$(MAKE) -f Makefile.win -B $(BIN) \
+		OPT="-O3 -flto -march=native -mno-avx -mno-avx2" \
+		LDFLAGS="-flto -s"
+
+debug:
+	$(MAKE) -f Makefile.win -B $(BIN) OPT="-O0 -g" LDFLAGS=""
+
+test: $(BIN)
+	powershell -ExecutionPolicy Bypass -File tests.ps1 -E ./$(BIN)
+
+clean:
+	- cmd /C del /Q $(OBJ) $(BIN) 2>NUL

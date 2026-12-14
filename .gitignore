@@ -1,0 +1,21 @@
+# build outputs
+*.o
+*.obj
+*.exe
+/compact256
+/build/
+/dist/
+
+# Python
+__pycache__/
+*.pyc
+
+# local editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+opencode.json
+
+# logs and local data
+*.log
