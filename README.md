@@ -1,5 +1,14 @@
 # Compact256
 
+![Language](https://img.shields.io/badge/Language-C99-orange)
+![License](https://img.shields.io/badge/License-GPLv3-red)
+
+![Bullet](https://img.shields.io/badge/Bullet-2248-yellow)
+![Blitz](https://img.shields.io/badge/Blitz-2041-yellowgreen)
+![Rapid](https://img.shields.io/badge/Rapid-2226-green)
+
+Bot Profile on Lichess: https://lichess.org/@/compact256
+
 A small UCI chess engine written in C99, with **standard chess and Chess960**
 support, an embedded opening book and a correction table learned from the
 engine's own Lichess games.
