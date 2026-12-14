@@ -3,9 +3,9 @@
 ![Language](https://img.shields.io/badge/Language-C99-orange)
 ![License](https://img.shields.io/badge/License-GPLv3-red)
 
-![Bullet](https://img.shields.io/badge/Bullet-2248-yellow)
-![Blitz](https://img.shields.io/badge/Blitz-2041-yellowgreen)
-![Rapid](https://img.shields.io/badge/Rapid-2226-green)
+![Bullet](https://img.shields.io/badge/Bullet-2248-yellow?logo=lichess&logoColor=white)
+![Blitz](https://img.shields.io/badge/Blitz-2041-yellowgreen?logo=lichess&logoColor=white)
+![Rapid](https://img.shields.io/badge/Rapid-2226-green?logo=lichess&logoColor=white)
 
 Bot Profile on Lichess: https://lichess.org/@/compact256
 
